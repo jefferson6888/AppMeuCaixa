@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Jefferson Cell - Meu Caixa PRO | Assistência Técnica</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzBmMTcyYTsgc3RvcC1vcGFjaXR5OjAuOTUiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMwYjA5MWE7IHN0b3Atb3BhY2l0eTowLjk1Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjIwJSIgY3k9IjMwJSIgcj0iMjAwIiBmaWxsPSIjM2I4MmY2IiBmaWxsLW9wYWNpdHk9IjAuMDgiLz48Y2lyY2xlIGN4PSI4MCUiIGN5PSI3MCUiIHI9IjI1MCIgZmlsbD0iI2E3OGJmYSIgZmlsbC1vcGFjaXR5PSIwLjA2Ii8+PC9zdmc+'), linear-gradient(135deg, #0b1120, #0a0f1e);
+      background-size: cover, auto;
+      background-position: center;
+      background-attachment: fixed;
+      min-height: 100vh;
+      color: white;
+      padding-bottom: 70px;
+    }
+
+    .overlay {
+      background: rgba(0, 0, 0, 0.65);
+      min-height: 100vh;
+      padding: 20px;
+      padding-bottom: 80px;
+      backdrop-filter: blur(2px);
+    }
+
+    .container {
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 25px;
+      padding: 20px;
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(12px);
+      border-radius: 40px;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .header h1 {
+      font-size: 42px;
+      background: linear-gradient(135deg, #60a5fa, #c084fc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .header p {
+      color: #a5b4fc;
+      font-weight: 500;
+    }
+
+    .capital-card {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      border-radius: 24px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .lucro-card {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-radius: 24px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .dual-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      border-radius: 28px;
+      padding: 24px;
+      margin-bottom: 22px;
+      transition: all 0.2s;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(10, 16, 28, 0.98);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid #3b82f640;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0;
+      z-index: 1100;
+      flex-wrap: wrap;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      background: none;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 40px;
+      transition: all 0.2s;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .nav-item span:first-child { font-size: 22px; }
+    .nav-item.active { color: #3b82f6; background: #1e293b; transform: translateY(-2px); }
+    .nav-item:hover { color: #60a5fa; background: #1e293b; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 18px;
+      color: white;
+      font-size: 14px;
+    }
+
+    button.salvar {
+      width: 100%;
+      padding: 14px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      font-weight: bold;
+      border: none;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .item {
+      background: #0f172ade;
+      border-left: 4px solid #3b82f6;
+      border-radius: 20px;
+      padding: 16px;
+      margin-top: 14px;
+      transition: 0.2s;
+    }
+
+    .ver-detalhes {
+      background: #3b82f6;
+      border: none;
+      color: white;
+      padding: 6px 14px;
+      border-radius: 30px;
+      margin-top: 10px;
+      margin-right: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    
+    .btn-pago {
+      background: #10b981;
+      border: none;
+      color: white;
+      padding: 6px 14px;
+      border-radius: 30px;
+      margin-top: 10px;
+      margin-right: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.95);
+      z-index: 1200;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: #1e293b;
+      padding: 28px;
+      border-radius: 32px;
+      max-width: 500px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      border: 1px solid #3b82f6;
+    }
+
+    .close-modal {
+      float: right;
+      font-size: 24px;
+      cursor: pointer;
+      color: #94a3b8;
+    }
+    .extrato-item-detalhado {
+      background: #0f172a;
+      margin-bottom: 10px;
+      padding: 12px;
+      border-radius: 18px;
+      border-left: 3px solid;
+    }
+    .credito { border-left-color: #10b981; color: #34d399; }
+    .debito { border-left-color: #ef4444; color: #f87171; }
+    .badge-status { font-size: 11px; padding: 2px 8px; border-radius: 20px; }
+    .sub-section-title {
+      font-size: 1.2rem;
+      margin: 20px 0 10px 0;
+      border-left: 4px solid #3b82f6;
+      padding-left: 12px;
+    }
+    .stock-badge {
+      background: #10b98130;
+      border-radius: 30px;
+      padding: 4px 12px;
+      font-size: 12px;
+      display: inline-block;
+    }
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .peca-usada {
+      background: #f59e0b20;
+      border-radius: 20px;
+      padding: 8px;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+    .small-input-group {
+      display: flex;
+      gap: 12px;
+    }
+    .small-input-group > div {
+      flex: 1;
+    }
+    .recibo {
+      background: white;
+      color: #0f172a;
+      padding: 20px;
+      border-radius: 16px;
+      margin-top: 15px;
+      font-family: monospace;
+      white-space: pre-line;
+    }
+    .origem-badge {
+      display: inline-block;
+      background: #3b82f630;
+      border-radius: 20px;
+      padding: 2px 10px;
+      font-size: 11px;
+      margin-left: 8px;
+    }
+    .btn-editar {
+      background: #f59e0b;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 20px;
+      margin-top: 6px;
+      margin-right: 6px;
+      cursor: pointer;
+      color: white;
+    }
+    .btn-pago-status {
+      background: #10b981;
+      border: none;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-left: 10px;
+      font-size: 11px;
+      cursor: default;
+    }
+  </style>
+</head>
+<body>
+<div class="overlay">
+  <div class="container">
+    <div class="header">
+      <h1>📱 Jefferson Cell</h1>
+      <p>ASSISTÊNCIA TÉCNICA • GESTÃO PRO</p>
+    </div>
+
+    <div class="dual-cards">
+      <div class="capital-card">
+        <h3>💼 CAPITAL</h3>
+        <div class="valor" id="capitalDisponivel" style="font-size:32px; font-weight:bold;">R$ 0,00</div>
+        <button onclick="adicionarCapital()" style="background:#ffffff30; border:none; padding:6px 12px; border-radius:30px; margin:5px;">+ Adicionar</button>
+        <button onclick="editarCapital()" style="background:#ffffff30; border:none; padding:6px 12px; border-radius:30px;">✏️ Editar</button>
+      </div>
+      <div class="lucro-card">
+        <h3>🏆 LUCRO ACUMULADO</h3>
+        <div class="valor" id="lucroAcumulado" style="font-size:32px; font-weight:bold;">R$ 0,00</div>
+      </div>
+    </div>
+
+    <div class="scroll-content">
+      <!-- Seção Consertos -->
+      <div id="consertosSection" class="card">
+        <h2>🔧 Nova OS - Conserto</h2>
+        <input type="text" id="clienteConserto" placeholder="Cliente *">
+        <input type="text" id="modeloConserto" placeholder="Modelo *">
+        <textarea id="defeitoConserto" rows="2" placeholder="Defeito *"></textarea>
+        <input type="number" id="valorConserto" placeholder="Valor conserto (R$) *">
+        <input type="number" id="valorPeca" placeholder="Valor peça (R$)">
+        <select id="tipoPeca">
+          <option value="">Tipo peça</option>
+          <option>Tela/LCD</option>
+          <option>Bateria</option>
+          <option>Conector/Flex</option>
+          <option>Placa Mãe</option>
+          <option>Botão Liga/Desliga</option>
+          <option>Botão Volume</option>
+          <option>Microfone</option>
+          <option>Alto-falante</option>
+          <option>Câmera Traseira</option>
+          <option>Câmera Frontal</option>
+          <option>Conector de Carga</option>
+          <option>Antena</option>
+          <option>Vidro Traseiro</option>
+          <option>Sensor de Proximidade</option>
+          <option>Capa Bateria</option>
+          <option>Outros</option>
+        </select>
+        <input type="date" id="dataEntrada"><input type="date" id="dataVencimento">
+        <button class="salvar" onclick="salvarConserto()">📝 Criar Ordem</button>
+        <h2 style="margin-top:20px;">📋 OS em Andamento</h2>
+        <div id="consertosLista"></div>
+        <h2>✅ Finalizados</h2>
+        <div id="consertosFinalizadosLista"></div>
+      </div>
+
+      <!-- Seção Venda de Aparelhos COM VALOR DA PEÇA UTILIZADA -->
+      <div id="vendaAparelhosSection" class="card" style="display:none;">
+        <h2>📱 VENDA DE APARELHOS - GESTÃO COMPLETA</h2>
+        <div style="background:#0f172a; border-radius:24px; padding:18px; margin-bottom:20px;">
+          <h3>➕ Adicionar novo aparelho ao inventário</h3>
+          <input type="text" id="modelo" placeholder="Modelo (ex: iPhone 12, Galaxy S23) *">
+          <input type="number" id="valorCompra" placeholder="Valor de compra (R$) *">
+          <input type="number" id="valorVenda" placeholder="Valor de venda sugerido (R$) *">
+          <select id="condicaoAparelho">
+            <option value="Novo">Novo</option>
+            <option value="Usado - Ótimo">Usado - Ótimo</option>
+            <option value="Usado - Bom">Usado - Bom</option>
+            <option value="Com defeito leve">Com defeito leve</option>
+          </select>
+          <input type="text" id="acessoriosInclusos" placeholder="Acessórios inclusos (ex: carregador, capa)">
+          
+          <div class="small-input-group">
+            <div>
+              <input type="text" id="pecaUtilizada" placeholder="🔧 Peça utilizada/reparo (ex: Tela)">
+            </div>
+            <div>
+              <input type="number" id="valorPecaUtilizada" placeholder="Valor da peça (R$)" step="0.01">
+            </div>
+          </div>
+          
+          <button class="salvar" onclick="salvarAparelhoDetalhado()">📦 Adicionar ao Estoque</button>
+        </div>
+        
+        <h3>📦 APARELHOS DISPONÍVEIS PARA VENDA</h3>
+        <div id="aparelhosLista"></div>
+        
+        <div class="sub-section-title">📊 VENDAS REALIZADAS (Histórico)</div>
+        <div id="vendasRealizadasLista"></div>
+      </div>
+
+      <!-- Seção Peças -->
+      <div id="comprasSection" class="card" style="display:none;">
+        <h2>🛒 ESTOQUE DE PEÇAS & COMPRAS</h2>
+        <div style="background:#0f172a; border-radius:24px; padding:18px; margin-bottom:20px;">
+          <h3>➕ Registrar nova compra de peças</h3>
+          <input type="text" id="nomePeca" placeholder="Nome da peça *">
+          <select id="categoriaPeca">
+            <option value="Tela">Tela/LCD</option>
+            <option value="Bateria">Bateria</option>
+            <option value="Conector">Conector/Flex</option>
+            <option value="Placa">Placa/Chip</option>
+            <option value="Câmera">Câmera</option>
+            <option value="Botões">Botões Liga/Volume</option>
+            <option value="Áudio">Microfone/Alto-falante</option>
+            <option value="Vidro">Vidro Traseiro/Frontal</option>
+            <option value="Sensores">Sensores</option>
+            <option value="Carregador">Carregador/Cabo</option>
+            <option value="Ferramentas">Ferramentas</option>
+            <option value="Outros">Outros</option>
+          </select>
+          <input type="number" id="quantidade" placeholder="Quantidade *">
+          <input type="number" id="precoUnitario" placeholder="Preço unitário (R$) *">
+          <input type="text" id="fornecedorPeca" placeholder="Fornecedor (opcional)">
+          <input type="date" id="dataCompraPeca">
+          <button class="salvar" onclick="salvarCompraDetalhada()">💰 Registrar Compra</button>
+        </div>
+        
+        <div class="sub-section-title">🔧 ESTOQUE ATUAL DE PEÇAS</div>
+        <div id="estoqueLista"></div>
+        
+        <div class="sub-section-title">📜 HISTÓRICO DE COMPRAS (Movimentações)</div>
+        <div id="historicoComprasLista"></div>
+      </div>
+
+      <div id="financeiroSection" class="card" style="display:none;"><h2>💰 Resumo Financeiro</h2><div id="resumoFinanceiro"></div></div>
+      <div id="relatoriosSection" class="card" style="display:none;"><h2>📈 Relatórios Avançados</h2><div id="relatoriosLista"></div></div>
+      <div id="extratoSection" class="card" style="display:none;"><h2>📜 EXTRATO DETALHADO</h2><div id="extratoLista" style="max-height:400px; overflow-y:auto;"></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <button class="nav-item active" onclick="showSection('consertos')"><span>🔧</span><span>Consertos</span></button>
+  <button class="nav-item" onclick="showSection('vendaAparelhos')"><span>📱</span><span>Venda Apps</span></button>
+  <button class="nav-item" onclick="showSection('compras')"><span>🛒</span><span>Peças</span></button>
+  <button class="nav-item" onclick="showSection('financeiro')"><span>💰</span><span>Financeiro</span></button>
+  <button class="nav-item" onclick="showSection('relatorios')"><span>📈</span><span>Relatórios</span></button>
+  <button class="nav-item" onclick="showSection('extrato')"><span>📜</span><span>Extrato</span></button>
+</div>
+
+<!-- Modais -->
+<div id="editarCapitalModal" class="modal"><div class="modal-content"><h3>✏️ Editar Capital</h3><input type="number" id="novoCapital" placeholder="Valor"><input type="text" id="motivoEdicao" placeholder="Motivo"><div class="modal-buttons" style="display:flex; gap:10px; margin-top:15px;"><button onclick="confirmarEditarCapital()">Salvar</button><button onclick="fecharEditarCapitalModal()">Cancelar</button></div></div></div>
+<div id="capitalModal" class="modal"><div class="modal-content"><h3>➕ Adicionar Capital</h3><input type="number" id="valorCapital" placeholder="Valor R$"><input type="text" id="descricaoCapital" placeholder="Descrição"><div style="display:flex; gap:10px; margin-top:15px;"><button onclick="confirmarAdicionarCapital()">Adicionar</button><button onclick="fecharModalCapital()">Cancelar</button></div></div></div>
+<div id="finalizarModal" class="modal"><div class="modal-content"><h3>✅ Finalizar Serviço</h3><input type="number" id="valorRecebido" placeholder="Valor recebido"><select id="formaPagamento"><option>Dinheiro</option><option>PIX</option><option>Cartão</option></select><div style="display:flex; gap:10px; margin-top:15px;"><button onclick="confirmarFinalizar()">Finalizar</button><button onclick="fecharFinalizarModal()">Cancelar</button></div></div></div>
+<div id="detalheOsModal" class="modal"><div class="modal-content"><span class="close-modal" onclick="fecharDetalheModal()">&times;</span><h3 id="detalheTitulo">Detalhes</h3><div id="detalheConteudo"></div></div></div>
+<div id="reciboModal" class="modal"><div class="modal-content"><span class="close-modal" onclick="fecharReciboModal()">&times;</span><h3>🧾 RECIBO DA ORDEM DE SERVIÇO</h3><div id="reciboConteudo" class="recibo"></div><button onclick="imprimirRecibo()" style="margin-top:15px; background:#3b82f6; padding:10px; border:none; border-radius:20px; color:white;">🖨️ Imprimir Recibo</button></div></div>
+<div id="vendaOrigemModal" class="modal"><div class="modal-content"><span class="close-modal" onclick="fecharVendaOrigemModal()">&times;</span><h3>📍 ONDE O APARELHO FOI VENDIDO?</h3>
+  <select id="origemVenda" style="margin:20px 0;">
+    <option value="">Selecione a origem</option>
+    <option value="Facebook">📘 Facebook</option>
+    <option value="OLX">🛒 OLX</option>
+    <option value="WhatsApp">💬 WhatsApp</option>
+    <option value="Instagram">📸 Instagram</option>
+    <option value="Assistência">🏪 Assistência (Loja Física)</option>
+  </select>
+  <div style="display:flex; gap:10px;"><button onclick="confirmarVendaComOrigem()" style="background:#10b981; padding:10px; border:none; border-radius:20px;">Confirmar Venda</button><button onclick="fecharVendaOrigemModal()" style="background:#ef4444; padding:10px; border:none; border-radius:20px;">Cancelar</button></div>
+</div></div>
+
+<!-- Modal de Edição de Aparelho -->
+<div id="editarAparelhoModal" class="modal"><div class="modal-content"><span class="close-modal" onclick="fecharEditarAparelhoModal()">&times;</span><h3>✏️ Editar Aparelho</h3>
+  <input type="text" id="editModelo" placeholder="Modelo">
+  <input type="number" id="editValorCompra" placeholder="Valor de compra (R$)" step="0.01">
+  <input type="number" id="editValorVenda" placeholder="Valor de venda (R$)" step="0.01">
+  <select id="editCondicao">
+    <option value="Novo">Novo</option>
+    <option value="Usado - Ótimo">Usado - Ótimo</option>
+    <option value="Usado - Bom">Usado - Bom</option>
+    <option value="Com defeito leve">Com defeito leve</option>
+  </select>
+  <input type="text" id="editAcessorios" placeholder="Acessórios">
+  <div class="small-input-group">
+    <div><input type="text" id="editPecaUtilizada" placeholder="Peça utilizada"></div>
+    <div><input type="number" id="editValorPecaUtilizada" placeholder="Valor da peça (R$)" step="0.01"></div>
+  </div>
+  <div style="display:flex; gap:10px; margin-top:15px;"><button onclick="confirmarEditarAparelho()" style="background:#10b981; padding:10px; border:none; border-radius:20px;">Salvar Alterações</button><button onclick="fecharEditarAparelhoModal()" style="background:#ef4444; padding:10px; border:none; border-radius:20px;">Cancelar</button></div>
+</div></div>
+
+<script>
+  // Estrutura de dados
+  let consertos = [], consertosFinalizados = [], aparelhos = [], vendasRealizadas = [], comprasPecas = [];
+  let extrato = [];
+  let capital = 0, lucroTotal = 0, consertoFinalizandoId = null;
+  let estoquePecas = [];
+  let vendaPendenteId = null;
+  let editAparelhoId = null;
+
+  function salvarDados() { 
+    localStorage.setItem('meuCaixaPRO', JSON.stringify({ consertos, consertosFinalizados, aparelhos, vendasRealizadas, comprasPecas, capital, lucroTotal, extrato, estoquePecas })); 
+  }
+  
+  function carregarDados() {
+    const data = localStorage.getItem('meuCaixaPRO');
+    if(data) {
+      let p = JSON.parse(data);
+      consertos = p.consertos || []; consertosFinalizados = p.consertosFinalizados || []; aparelhos = p.aparelhos || [];
+      vendasRealizadas = p.vendasRealizadas || []; comprasPecas = p.comprasPecas || []; capital = p.capital || 0;
+      lucroTotal = p.lucroTotal || 0; extrato = p.extrato || [];
+      estoquePecas = p.estoquePecas || [];
+      if(estoquePecas.length === 0 && comprasPecas.length > 0) {
+        let map = new Map();
+        comprasPecas.forEach(c => {
+          let key = c.nomePeca;
+          if(map.has(key)) { let item = map.get(key); item.quantidade += c.quantidade; item.precoUnitarioMedio = (item.precoUnitarioMedio + c.precoUnitario)/2; }
+          else map.set(key, { id: Date.now()+Math.random(), nomePeca: c.nomePeca, categoria: c.categoria || 'Outros', quantidade: c.quantidade, precoUnitarioMedio: c.precoUnitario, fornecedor: c.fornecedor, dataEntrada: c.dataCompra || new Date().toISOString().split('T')[0] });
+        });
+        estoquePecas = Array.from(map.values());
+        salvarDados();
+      }
+    } else { inicializarExemplo(); }
+    atualizarDisplays(); atualizarTudo();
+  }
+  
+  function inicializarExemplo() { 
+    extrato = []; 
+    capital = 3500; 
+    lucroTotal = 0; 
+    adicionarExtrato('credito', 'Capital inicial', 3500); 
+    salvarDados(); 
+  }
+  
+  function adicionarExtrato(tipo, desc, valor) { extrato.unshift({ id: Date.now(), tipo, descricao: desc, valor, data: new Date().toLocaleString() }); salvarDados(); }
+  function atualizarDisplays() { document.getElementById('capitalDisponivel').innerHTML = `R$ ${capital.toFixed(2)}`; document.getElementById('lucroAcumulado').innerHTML = `R$ ${lucroTotal.toFixed(2)}`; }
+  function creditarCapital(val, desc) { capital += val; adicionarExtrato('credito', desc, val); atualizarDisplays(); }
+  function debitarCapital(val, desc) { if(capital < val) { alert(`Saldo insuficiente: R$ ${capital.toFixed(2)}`); return false; } capital -= val; adicionarExtrato('debito', desc, val); atualizarDisplays(); return true; }
+
+  function gerarRecibo(os) {
+    let reciboHTML = `
+      ================================================
+             JEFFERSON CELL - ASSISTÊNCIA TÉCNICA
+      ================================================
+      
+      ORDEM DE SERVIÇO Nº: ${os.id}
+      
+      CLIENTE: ${os.cliente}
+      MODELO: ${os.modelo}
+      DATA ENTRADA: ${os.dataEntrada}
+      
+      DEFEITO RELATADO:
+      ${os.defeito}
+      
+      SERVIÇO REALIZADO:
+      Conserto de ${os.modelo}
+      
+      PEÇA UTILIZADA: ${os.tipoPeca || 'Nenhuma'} | VALOR PEÇA: R$ ${(os.valorPeca || 0).toFixed(2)}
+      MÃO DE OBRA: R$ ${(os.valorConserto - (os.valorPeca || 0)).toFixed(2)}
+      
+      -------------------------------------------------
+      VALOR TOTAL DO SERVIÇO: R$ ${os.valorConserto.toFixed(2)}
+      ${os.valorRecebido ? `VALOR RECEBIDO: R$ ${os.valorRecebido.toFixed(2)}` : ''}
+      ${os.formaPagamento ? `FORMA DE PAGAMENTO: ${os.formaPagamento}` : ''}
+      ${os.lucro ? `LUCRO ESTIMADO: R$ ${os.lucro.toFixed(2)}` : ''}
+      -------------------------------------------------
+      
+      DATA DA EMISSÃO: ${new Date().toLocaleDateString()}
+      
+      Obrigado pela preferência!
+      Jefferson Cell - Qualidade em assistência técnica
+      ================================================
+    `;
+    return reciboHTML;
+  }
+
+  function mostrarRecibo(os) {
+    document.getElementById('reciboConteudo').innerHTML = `<pre>${gerarRecibo(os)}</pre>`;
+    document.getElementById('reciboModal').style.display = 'flex';
+  }
+
+  function imprimirRecibo() {
+    const conteudo = document.getElementById('reciboConteudo').innerText;
+    const win = window.open('', '_blank');
+    win.document.write('<html><head><title>Recibo Jefferson Cell</title><style>pre { font-family: monospace; white-space: pre; }</style></head><body><pre>' + conteudo + '</pre></body></html>');
+    win.document.close();
+    win.print();
+  }
+
+  function fecharReciboModal() { document.getElementById('reciboModal').style.display = 'none'; }
+  function fecharVendaOrigemModal() { document.getElementById('vendaOrigemModal').style.display = 'none'; vendaPendenteId = null; }
+  function fecharEditarAparelhoModal() { document.getElementById('editarAparelhoModal').style.display = 'none'; editAparelhoId = null; }
+
+  function salvarAparelhoDetalhado() {
+    let modelo = document.getElementById('modelo').value.trim();
+    let compra = Number(document.getElementById('valorCompra').value);
+    let venda = Number(document.getElementById('valorVenda').value);
+    let condicao = document.getElementById('condicaoAparelho').value;
+    let acessorios = document.getElementById('acessoriosInclusos').value;
+    let pecaUtilizada = document.getElementById('pecaUtilizada').value.trim();
+    let valorPecaUtilizada = Number(document.getElementById('valorPecaUtilizada').value) || 0;
+    
+    if(!modelo || !compra || !venda) { alert('Preencha modelo, valor compra e venda'); return; }
+    
+    if(valorPecaUtilizada > 0) {
+      if(!debitarCapital(valorPecaUtilizada, `Peça utilizada no aparelho ${modelo}: ${pecaUtilizada || 'peça'}`)) return;
+    }
+    
+    if(!debitarCapital(compra, `Compra aparelho ${modelo} (${condicao})`)) return;
+    
+    aparelhos.push({ 
+      id:Date.now(), 
+      modelo, 
+      valorCompra:compra, 
+      valorVenda:venda, 
+      condicao, 
+      acessorios, 
+      pecaUtilizada: pecaUtilizada || 'Nenhuma',
+      valorPecaUtilizada: valorPecaUtilizada,
+      dataEntrada: new Date().toISOString().split('T')[0], 
+      status:'disponivel' 
+    });
+    
+    salvarDados(); 
+    atualizarTudo(); 
+    document.getElementById('modelo').value=''; 
+    document.getElementById('valorCompra').value=''; 
+    document.getElementById('valorVenda').value=''; 
+    document.getElementById('acessoriosInclusos').value='';
+    document.getElementById('pecaUtilizada').value='';
+    document.getElementById('valorPecaUtilizada').value='';
+    alert('Aparelho adicionado ao estoque!');
+  }
+  
+  function editarAparelho(id) {
+    let ap = aparelhos.find(a => a.id === id);
+    if(!ap) return;
+    editAparelhoId = id;
+    document.getElementById('editModelo').value = ap.modelo;
+    document.getElementById('editValorCompra').value = ap.valorCompra;
+    document.getElementById('editValorVenda').value = ap.valorVenda;
+    document.getElementById('editCondicao').value = ap.condicao;
+    document.getElementById('editAcessorios').value = ap.acessorios || '';
+    document.getElementById('editPecaUtilizada').value = ap.pecaUtilizada !== 'Nenhuma' ? ap.pecaUtilizada : '';
+    document.getElementById('editValorPecaUtilizada').value = ap.valorPecaUtilizada || 0;
+    document.getElementById('editarAparelhoModal').style.display = 'flex';
+  }
+  
+  function confirmarEditarAparelho() {
+    let ap = aparelhos.find(a => a.id === editAparelhoId);
+    if(!ap) { fecharEditarAparelhoModal(); return; }
+    
+    let oldCustoTotal = ap.valorCompra + (ap.valorPecaUtilizada || 0);
+    let novoModelo = document.getElementById('editModelo').value.trim();
+    let novoCompra = Number(document.getElementById('editValorCompra').value);
+    let novoVenda = Number(document.getElementById('editValorVenda').value);
+    let novaCondicao = document.getElementById('editCondicao').value;
+    let novosAcessorios = document.getElementById('editAcessorios').value;
+    let novaPecaUtilizada = document.getElementById('editPecaUtilizada').value.trim();
+    let novoValorPeca = Number(document.getElementById('editValorPecaUtilizada').value) || 0;
+    
+    if(!novoModelo || !novoCompra || !novoVenda) { alert('Preencha todos os campos obrigatórios!'); return; }
+    
+    let novoCustoTotal = novoCompra + novoValorPeca;
+    let diferencaCusto = novoCustoTotal - oldCustoTotal;
+    
+    if(diferencaCusto > 0) {
+      if(!debitarCapital(diferencaCusto, `Ajuste de custo no aparelho ${ap.modelo} -> ${novoModelo}`)) return;
+    } else if(diferencaCusto < 0) {
+      creditarCapital(-diferencaCusto, `Estorno de custo no aparelho ${ap.modelo} -> ${novoModelo}`);
+    }
+    
+    ap.modelo = novoModelo;
+    ap.valorCompra = novoCompra;
+    ap.valorVenda = novoVenda;
+    ap.condicao = novaCondicao;
+    ap.acessorios = novosAcessorios;
+    ap.pecaUtilizada = novaPecaUtilizada || 'Nenhuma';
+    ap.valorPecaUtilizada = novoValorPeca;
+    
+    salvarDados();
+    atualizarTudo();
+    fecharEditarAparelhoModal();
+    alert('Aparelho atualizado com sucesso!');
+  }
+  
+  function iniciarVendaAparelho(id) {
+    vendaPendenteId = id;
+    document.getElementById('origemVenda').value = '';
+    document.getElementById('vendaOrigemModal').style.display = 'flex';
+  }
+  
+  function confirmarVendaComOrigem() {
+    let origem = document.getElementById('origemVenda').value;
+    if(!origem) { alert('Selecione onde o aparelho foi vendido!'); return; }
+    
+    let ap = aparelhos.find(a=>a.id===vendaPendenteId);
+    if(!ap) { fecharVendaOrigemModal(); return; }
+    
+    let valorPersonalizado = prompt(`Valor da venda para ${ap.modelo} (sugerido R$ ${ap.valorVenda.toFixed(2)}):`, ap.valorVenda);
+    if(!valorPersonalizado) { fecharVendaOrigemModal(); return; }
+    let valorRecebido = Number(valorPersonalizado);
+    
+    let custoTotal = ap.valorCompra + (ap.valorPecaUtilizada || 0);
+    let lucroVenda = valorRecebido - custoTotal;
+    
+    creditarCapital(ap.valorCompra, `Retorno compra ${ap.modelo}`);
+    if(ap.valorPecaUtilizada > 0) {
+      creditarCapital(ap.valorPecaUtilizada, `Retorno valor da peça utilizada em ${ap.modelo}`);
+    }
+    
+    if(lucroVenda > 0) { 
+      lucroTotal += lucroVenda; 
+      adicionarExtrato('credito', `LUCRO Venda ${ap.modelo}`, lucroVenda); 
+      atualizarDisplays(); 
+    } else if(lucroVenda < 0) {
+      lucroTotal += lucroVenda;
+      adicionarExtrato('debito', `PREJUÍZO Venda ${ap.modelo}`, -lucroVenda);
+      atualizarDisplays();
+    }
+    
+    vendasRealizadas.unshift({ 
+      id:Date.now(), 
+      modelo:ap.modelo, 
+      valorVenda:valorRecebido, 
+      custoTotal: custoTotal,
+      lucro:lucroVenda, 
+      data:new Date().toLocaleString(), 
+      condicao:ap.condicao, 
+      acessorios:ap.acessorios,
+      pecaUtilizada: ap.pecaUtilizada,
+      valorPecaUtilizada: ap.valorPecaUtilizada,
+      origem: origem
+    });
+    
+    aparelhos = aparelhos.filter(a=>a.id!==vendaPendenteId);
+    salvarDados(); 
+    atualizarTudo(); 
+    fecharVendaOrigemModal();
+    alert(`Venda concluída!\nValor recebido: R$ ${valorRecebido.toFixed(2)}\nCusto total: R$ ${custoTotal.toFixed(2)}\nLucro: R$ ${lucroVenda.toFixed(2)}\nOrigem: ${origem}`);
+  }
+  
+  function deletarAparelho(id) { 
+    let a = aparelhos.find(x=>x.id===id); 
+    if(a && confirm(`Excluir ${a.modelo}? Isso estornará o valor pago (compra + peça).`)) { 
+      let totalEstorno = a.valorCompra + (a.valorPecaUtilizada || 0);
+      creditarCapital(totalEstorno, `Estorno compra + peça de ${a.modelo}`); 
+      aparelhos = aparelhos.filter(x=>x.id!==id); 
+      salvarDados(); 
+      atualizarTudo(); 
+    } 
+  }
+  
+  function salvarCompraDetalhada() {
+    let nome = document.getElementById('nomePeca').value.trim();
+    let categoria = document.getElementById('categoriaPeca').value;
+    let quantidade = Number(document.getElementById('quantidade').value);
+    let precoUnit = Number(document.getElementById('precoUnitario').value);
+    let fornecedor = document.getElementById('fornecedorPeca').value;
+    let dataCompra = document.getElementById('dataCompraPeca').value || new Date().toISOString().split('T')[0];
+    if(!nome || !quantidade || !precoUnit) { alert('Preencha nome, quantidade e preço unitário'); return; }
+    let totalCompra = quantidade * precoUnit;
+    if(!debitarCapital(totalCompra, `Compra ${quantidade}x ${nome} (${categoria})`)) return;
+    
+    // Adiciona a compra com o status 'pendente' por padrão
+    comprasPecas.push({ 
+        id:Date.now(), 
+        nomePeca:nome, 
+        categoria, 
+        quantidade, 
+        precoUnitario:precoUnit, 
+        fornecedor, 
+        valorTotal:totalCompra, 
+        dataCompra,
+        status: 'pendente' // Status indica se já foi pago/estornado
+    });
+    
+    let existente = estoquePecas.find(p => p.nomePeca === nome && p.categoria === categoria);
+    if(existente) {
+      let totalCustoAntigo = existente.quantidade * existente.precoUnitarioMedio;
+      let novoTotalCusto = totalCustoAntigo + (quantidade * precoUnit);
+      existente.quantidade += quantidade;
+      existente.precoUnitarioMedio = novoTotalCusto / existente.quantidade;
+      existente.fornecedor = fornecedor || existente.fornecedor;
+    } else {
+      estoquePecas.push({ id:Date.now(), nomePeca:nome, categoria, quantidade, precoUnitarioMedio:precoUnit, fornecedor, dataEntrada:dataCompra });
+    }
+    salvarDados(); 
+    atualizarTudo(); 
+    limparCamposPeca();
+    alert(`Compra de ${quantidade}x ${nome} registrada. Estoque atualizado.`);
+  }
+  
+  // Função para marcar a compra como paga (estornar o valor)
+  function marcarCompraComoPaga(id) {
+      let compra = comprasPecas.find(c => c.id === id);
+      if(!compra) return;
+      if(compra.status === 'pago') {
+          alert('Esta compra já foi marcada como paga/estornada.');
+          return;
+      }
+      
+      if(confirm(`Deseja marcar a compra de ${compra.nomePeca} como PAGA? Isso irá estornar R$ ${compra.valorTotal.toFixed(2)} de volta para o CAPITAL.`)) {
+          // Estorna o valor total da compra de volta para o capital
+          creditarCapital(compra.valorTotal, `Estorno (Pagamento registrado): ${compra.quantidade}x ${compra.nomePeca}`);
+          // Atualiza o status da compra
+          compra.status = 'pago';
+          salvarDados();
+          atualizarTudo();
+          alert('Compra marcada como paga! Valor estornado para o capital.');
+      }
+  }
+  
+  function limparCamposPeca() {
+    ['nomePeca','quantidade','precoUnitario','fornecedorPeca','dataCompraPeca'].forEach(i=>document.getElementById(i).value='');
+  }
+  
+  function darBaixaPeca(id) {
+    let item = estoquePecas.find(p => p.id === id);
+    if(!item) return;
+    let qtdUsar = prompt(`Baixa no estoque de "${item.nomePeca}". Quantidade a remover:`, 1);
+    if(!qtdUsar) return;
+    qtdUsar = Number(qtdUsar);
+    if(qtdUsar <= 0 || qtdUsar > item.quantidade) { alert('Quantidade inválida ou superior ao estoque'); return; }
+    item.quantidade -= qtdUsar;
+    if(item.quantidade === 0) estoquePecas = estoquePecas.filter(p => p.id !== id);
+    adicionarExtrato('debito', `Baixa de ${qtdUsar}x ${item.nomePeca} (uso interno/conserto)`, 0);
+    salvarDados(); 
+    atualizarTudo();
+    alert(`Baixa realizada. Novo estoque: ${item.quantidade || 0}`);
+  }
+  
+  function deletarCompraHistorico(id) {
+    let idx = comprasPecas.findIndex(c => c.id === id);
+    if(idx !== -1 && confirm('Remover apenas do histórico? (estoque não será alterado)')) { 
+      comprasPecas.splice(idx,1); 
+      salvarDados(); 
+      atualizarTudo(); 
+    }
+  }
+
+  function atualizarAparelhosLista() {
+    let div = document.getElementById('aparelhosLista');
+    if(aparelhos.length===0) div.innerHTML='<p style="color:#94a3b8;">📭 Nenhum aparelho em estoque. Adicione um acima.</p>';
+    else div.innerHTML=aparelhos.map(a=>`<div class="item">
+      <div class="flex-between">
+        <h3>📱 ${a.modelo}</h3>
+        <span class="stock-badge">${a.condicao}</span>
+      </div>
+      <p>💰 Compra: R$ ${a.valorCompra.toFixed(2)} | Venda sugerida: R$ ${a.valorVenda.toFixed(2)}</p>
+      <p>🎁 Acessórios: ${a.acessorios || 'Nenhum'}</p>
+      ${a.pecaUtilizada && a.pecaUtilizada !== 'Nenhuma' ? `<div class="peca-usada">🔧 Peça utilizada: ${a.pecaUtilizada} - Custo: R$ ${(a.valorPecaUtilizada || 0).toFixed(2)}</div>` : ''}
+      <p><small>Custo total: R$ ${(a.valorCompra + (a.valorPecaUtilizada || 0)).toFixed(2)}</small></p>
+      <button onclick="editarAparelho(${a.id})" class="btn-editar">✏️ Editar</button>
+      <button onclick="iniciarVendaAparelho(${a.id})" style="background:#3b82f6;border:none;padding:5px 14px;border-radius:20px;margin-top:6px;">💰 Vender</button>
+      <button onclick="deletarAparelho(${a.id})" style="background:#ef4444;margin-left:8px;">🗑️ Remover</button>
+    </div>`).join('');
+  }
+  
+  function atualizarVendasRealizadas() {
+    let div = document.getElementById('vendasRealizadasLista');
+    if(vendasRealizadas.length===0) div.innerHTML='<p>Nenhuma venda registrada ainda.</p>';
+    else div.innerHTML=vendasRealizadas.map(v=>`<div class="item">
+      <h3>✅ Venda: ${v.modelo} <span class="origem-badge">📍 ${v.origem || 'Não informada'}</span></h3>
+      <p>Valor recebido: R$ ${v.valorVenda.toFixed(2)} | Custo: R$ ${(v.custoTotal || 0).toFixed(2)} | Lucro: R$ ${v.lucro.toFixed(2)}</p>
+      ${v.pecaUtilizada && v.pecaUtilizada !== 'Nenhuma' ? `<div class="peca-usada">🔧 Peça utilizada: ${v.pecaUtilizada} - Custo: R$ ${(v.valorPecaUtilizada || 0).toFixed(2)}</div>` : ''}
+      <small>${v.data} | Condição: ${v.condicao || '-'}</small>
+    </div>`).join('');
+  }
+  
+  function atualizarEstoque() {
+    let div = document.getElementById('estoqueLista');
+    if(estoquePecas.length===0) div.innerHTML='<p>🔧 Nenhuma peça em estoque. Registre compras.</p>';
+    else div.innerHTML=estoquePecas.map(p=>`<div class="item">
+      <div class="flex-between">
+        <h3>🔧 ${p.nomePeca}</h3>
+        <span class="stock-badge">${p.categoria}</span>
+      </div>
+      <p>📦 Quantidade: ${p.quantidade} unidades | Custo médio: R$ ${p.precoUnitarioMedio.toFixed(2)}</p>
+      <p>🏭 Fornecedor: ${p.fornecedor || '—'} | Entrada: ${p.dataEntrada}</p>
+      <button onclick="darBaixaPeca(${p.id})" style="background:#f59e0b;border:none;padding:4px 12px;border-radius:20px;">⬇️ Dar Baixa (uso)</button>
+    </div>`).join('');
+  }
+  
+  function atualizarHistoricoCompras() {
+    let div = document.getElementById('historicoComprasLista');
+    if(comprasPecas.length===0) div.innerHTML='<p>Nenhuma compra registrada no histórico.</p>';
+    else div.innerHTML=comprasPecas.slice(0,15).map(c=>`<div class="item">
+      <div class="flex-between">
+        <h3>🛒 Compra: ${c.nomePeca} ${c.status === 'pago' ? '<span class="btn-pago-status" style="background:#10b981;">Pago</span>' : '<span class="btn-pago-status" style="background:#f59e0b;">Pendente</span>'}</h3>
+      </div>
+      <p>${c.quantidade} x R$ ${c.precoUnitario.toFixed(2)} = R$ ${c.valorTotal.toFixed(2)} | Fornecedor: ${c.fornecedor || '-'}</p>
+      <small>Data: ${c.dataCompra}</small>
+      <div>
+        ${c.status !== 'pago' ? `<button onclick="marcarCompraComoPaga(${c.id})" class="btn-pago">💰 Marcar como Pago</button>` : ''}
+        <button onclick="deletarCompraHistorico(${c.id})" style="background:#4b5563;margin-top:6px;">🗑️ Remover hist.</button>
+      </div>
+    </div>`).join('');
+  }
+  
+  function salvarConserto() { 
+    let cliente = document.getElementById('clienteConserto').value, modelo = document.getElementById('modeloConserto').value, defeito = document.getElementById('defeitoConserto').value, valorConserto = Number(document.getElementById('valorConserto').value);
+    let valorPeca = Number(document.getElementById('valorPeca').value) || 0;
+    if(!cliente||!modelo||!defeito||!valorConserto) { alert('Preencha *'); return; }
+    if(valorPeca>0 && !debitarCapital(valorPeca, `Compra peça p/ ${modelo} - ${cliente}`)) return;
+    let novaOS = { id: Date.now(), cliente, modelo, defeito, valorConserto, valorPeca, tipoPeca: document.getElementById('tipoPeca').value, dataEntrada: document.getElementById('dataEntrada').value||new Date().toISOString().split('T')[0], dataVencimento: document.getElementById('dataVencimento').value, status:'em_andamento' };
+    consertos.push(novaOS); salvarDados(); atualizarTudo(); limparCamposConserto(); alert('OS criada!');
+  }
+  
+  function finalizarConserto(id) { consertoFinalizandoId = id; document.getElementById('finalizarModal').style.display='flex'; }
+  
+  function confirmarFinalizar() { 
+    let valorRecebido = Number(document.getElementById('valorRecebido').value), forma = document.getElementById('formaPagamento').value; 
+    if(!valorRecebido) { alert('Valor obrigatório'); return; } 
+    let idx = consertos.findIndex(c=>c.id===consertoFinalizandoId); 
+    if(idx===-1) return; 
+    let c = consertos[idx]; 
+    let investido = c.valorPeca; 
+    creditarCapital(investido, `Retorno investimento OS ${c.modelo}`); 
+    let lucro = valorRecebido - investido; 
+    if(lucro>0) { lucroTotal += lucro; adicionarExtrato('credito', `LUCRO Conserto ${c.modelo}`, lucro); atualizarDisplays(); } 
+    let finalizada = {...c, valorRecebido, formaPagamento: forma, lucro, dataFinalizacao: new Date().toISOString()}; 
+    consertosFinalizados.unshift(finalizada); 
+    consertos.splice(idx,1); 
+    salvarDados(); 
+    fecharFinalizarModal(); 
+    atualizarTudo(); 
+    alert(`Finalizado! Lucro: R$ ${lucro.toFixed(2)}`);
+    mostrarRecibo(finalizada);
+  }
+  
+  function deletarConserto(id) { 
+    let idx = consertos.findIndex(c=>c.id===id); 
+    if(idx!==-1 && confirm('Excluir OS?')) { 
+      let c = consertos[idx]; 
+      if(c.valorPeca>0) creditarCapital(c.valorPeca, `Estorno peça OS ${c.modelo}`); 
+      consertos.splice(idx,1); 
+      salvarDados(); 
+      atualizarTudo(); 
+    } 
+  }
+  
+  function verDetalhesOS(os) { 
+    document.getElementById('detalheTitulo').innerHTML = `🔍 OS - ${os.modelo}`; 
+    document.getElementById('detalheConteudo').innerHTML = `<p><strong>Cliente:</strong> ${os.cliente}</p><p><strong>Defeito:</strong> ${os.defeito}</p><p><strong>Valor serviço:</strong> R$ ${os.valorConserto.toFixed(2)}</p><p><strong>Peça:</strong> ${os.tipoPeca||'Nenhuma'} | Custo peça: R$ ${os.valorPeca.toFixed(2)}</p><p><strong>Data entrada:</strong> ${os.dataEntrada}</p><button onclick="mostrarRecibo(${JSON.stringify(os).replace(/"/g, '&quot;')})" style="margin-top:10px; background:#10b981; padding:8px 16px; border:none; border-radius:20px;">🧾 Ver Recibo</button>`; 
+    document.getElementById('detalheOsModal').style.display='flex'; 
+  }
+  
+  function verDetalheFinalizado(f) { 
+    document.getElementById('detalheTitulo').innerHTML = `✅ OS Finalizada - ${f.modelo}`; 
+    document.getElementById('detalheConteudo').innerHTML = `<p><strong>Cliente:</strong> ${f.cliente}</p><p><strong>Defeito:</strong> ${f.defeito}</p><p><strong>Valor recebido:</strong> R$ ${f.valorRecebido?.toFixed(2)}</p><p><strong>Lucro:</strong> R$ ${f.lucro?.toFixed(2)}</p><p><strong>Pagamento:</strong> ${f.formaPagamento}</p><p><strong>Finalizado em:</strong> ${new Date(f.dataFinalizacao).toLocaleDateString()}</p><button onclick="mostrarRecibo(${JSON.stringify(f).replace(/"/g, '&quot;')})" style="margin-top:10px; background:#10b981; padding:8px 16px; border:none; border-radius:20px;">🧾 Ver Recibo</button>`; 
+    document.getElementById('detalheOsModal').style.display='flex'; 
+  }
+  
+  function fecharDetalheModal() { document.getElementById('detalheOsModal').style.display='none'; }
+  function fecharFinalizarModal() { document.getElementById('finalizarModal').style.display='none'; consertoFinalizandoId=null; }
+  function limparCamposConserto() { ['clienteConserto','modeloConserto','defeitoConserto','valorConserto','valorPeca','dataEntrada','dataVencimento'].forEach(i=>document.getElementById(i).value=''); }
+  
+  function atualizarConsertosLista() { 
+    let div = document.getElementById('consertosLista'); 
+    if(consertos.length===0) div.innerHTML='<p>Nenhuma OS</p>'; 
+    else div.innerHTML=consertos.map(c=>`<div class="item"><h3>🔧 ${c.modelo} - ${c.cliente}</h3><p>Valor: R$ ${c.valorConserto.toFixed(2)} | Custo peça: R$ ${c.valorPeca.toFixed(2)} | Peça: ${c.tipoPeca||'-'}</p><button class="ver-detalhes" onclick='verDetalhesOS(${JSON.stringify(c).replace(/"/g, '&quot;')})'>📄 Detalhes</button><button style="background:#10b981; padding:6px 12px; border-radius:30px;" onclick="finalizarConserto(${c.id})">✅ Finalizar</button><button style="background:#dc2626; margin-left:6px;" onclick="deletarConserto(${c.id})">🗑️</button></div>`).join(''); 
+  }
+  
+  function atualizarConsertosFinalizados() { 
+    let div = document.getElementById('consertosFinalizadosLista'); 
+    if(consertosFinalizados.length===0) div.innerHTML='<p>Nenhum finalizado</p>'; 
+    else div.innerHTML=consertosFinalizados.slice(0,8).map(f=>`<div class="item"><h3>✅ ${f.modelo} - ${f.cliente}</h3><p>Recebido: R$ ${f.valorRecebido.toFixed(2)} | Lucro: R$ ${f.lucro.toFixed(2)}</p><button class="ver-detalhes" onclick='verDetalheFinalizado(${JSON.stringify(f).replace(/"/g, '&quot;')})'>🔍 Detalhes</button></div>`).join(''); 
+  }
+  
+  function atualizarResumo() { 
+    let totalOs = consertos.length; 
+    let lucroC = consertosFinalizados.reduce((s,c)=>s+c.lucro,0); 
+    let lucroV = vendasRealizadas.reduce((s,v)=>s+v.lucro,0); 
+    document.getElementById('resumoFinanceiro').innerHTML = `<div class="resumo"><p>📌 OS andamento: ${totalOs}</p><p>✅ Finalizados: ${consertosFinalizados.length}</p><p>💵 Lucro Serviços: R$ ${lucroC.toFixed(2)}</p><p>📱 Lucro Vendas: R$ ${lucroV.toFixed(2)}</p><p>💰 Capital: R$ ${capital.toFixed(2)}</p><p>🏆 Lucro Total: R$ ${lucroTotal.toFixed(2)}</p><p>🔧 Peças em estoque: ${estoquePecas.reduce((acc, p)=>acc+p.quantidade,0)} unidades</p></div>`; 
+  }
+  
+  function atualizarRelatorios() { 
+    let lucroC = consertosFinalizados.reduce((s,c)=>s+c.lucro,0); 
+    let lucroV = vendasRealizadas.reduce((s,v)=>s+v.lucro,0); 
+    document.getElementById('relatoriosLista').innerHTML = `<div class="item"><h3>📊 Relatório Geral</h3><p>Lucro consertos: R$ ${lucroC.toFixed(2)}</p><p>Lucro vendas aparelhos: R$ ${lucroV.toFixed(2)}</p><p>Lucro total líquido: R$ ${lucroTotal.toFixed(2)}</p><p>Capital atual: R$ ${capital.toFixed(2)}</p><p>Total OS finalizadas: ${consertosFinalizados.length}</p><p>Total aparelhos vendidos: ${vendasRealizadas.length}</p><p>Total compras peças: ${comprasPecas.length}</p></div>`; 
+  }
+  
+  function atualizarExtratoDetalhado() { 
+    let div = document.getElementById('extratoLista'); 
+    if(extrato.length===0) div.innerHTML='<p>Sem movimentos</p>'; 
+    else div.innerHTML=extrato.slice(0,40).map(e=>`<div class="extrato-item-detalhado ${e.tipo}"><div><strong>📌 ${e.descricao}</strong><br><small>${e.data}</small></div><div>R$ ${e.valor.toFixed(2)}</div></div>`).join(''); 
+  }
+  
+  function showSection(section) { 
+    ['consertos','vendaAparelhos','compras','financeiro','relatorios','extrato'].forEach(s=>document.getElementById(s+'Section').style.display='none'); 
+    document.getElementById(section+'Section').style.display='block'; 
+    document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active')); 
+    if(event && event.target) event.target.closest('.nav-item').classList.add('active'); 
+    if(section==='extrato') atualizarExtratoDetalhado(); 
+    if(section==='financeiro') atualizarResumo(); 
+    if(section==='relatorios') atualizarRelatorios(); 
+  }
+  
+  function atualizarTudo() { 
+    atualizarConsertosLista(); 
+    atualizarConsertosFinalizados(); 
+    atualizarAparelhosLista(); 
+    atualizarVendasRealizadas(); 
+    atualizarEstoque(); 
+    atualizarHistoricoCompras(); 
+    atualizarResumo(); 
+    atualizarRelatorios(); 
+    atualizarExtratoDetalhado(); 
+    salvarDados(); 
+  }
+  
+  function adicionarCapital() { document.getElementById('capitalModal').style.display='flex'; }
+  function fecharModalCapital() { document.getElementById('capitalModal').style.display='none'; }
+  function confirmarAdicionarCapital() { let v = parseFloat(document.getElementById('valorCapital').value); if(v>0) { creditarCapital(v, document.getElementById('descricaoCapital').value || 'Adição manual'); } fecharModalCapital(); atualizarTudo(); }
+  function editarCapital() { document.getElementById('editarCapitalModal').style.display='flex'; document.getElementById('novoCapital').value=capital; }
+  function fecharEditarCapitalModal() { document.getElementById('editarCapitalModal').style.display='none'; }
+  function confirmarEditarCapital() { let novo = parseFloat(document.getElementById('novoCapital').value); let motivo = document.getElementById('motivoEdicao').value; if(!isNaN(novo)) { let dif = novo - capital; if(dif>0) creditarCapital(dif, motivo+' (adição)'); else if(dif<0) debitarCapital(-dif, motivo+' (retirada)'); } fecharEditarCapitalModal(); atualizarTudo(); }
+  
+  window.onclick = function(e) { if(e.target.classList.contains('modal')) e.target.style.display='none'; }
+  
+  carregarDados(); 
+  showSection('consertos');
+</script>
+</body>
+</html>
